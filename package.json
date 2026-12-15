@@ -56,7 +56,7 @@
   "license": "CAL-1.0",
   "dependencies": {},
   "devDependencies": {
-    "@theweave/cli": "^0.16.0-rc.2",
+    "@theweave/cli": "^0.16.0-rc.14",
     "bestzip": "^2.2.1",
     "concurrently": "^8.2.2",
     "js-yaml": "^4.1.0",
