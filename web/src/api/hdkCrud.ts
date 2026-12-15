@@ -12,8 +12,8 @@ export interface WireRecord<EntryType> {
   actionHash: ActionHashB64
   entryHash: EntryHashB64
   entry: EntryType
-  createdAt: number // nanoseconds
-  updatedAt: number // nanoseconds
+  createdAt: number // action timestamp, microseconds
+  updatedAt: number // action timestamp, microseconds
 }
 
 export interface EntryTypeApi<ToCommitType, CommittedType> {

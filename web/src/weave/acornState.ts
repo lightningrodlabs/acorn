@@ -105,48 +105,4 @@ export class AcornState {
     }
     return null
   }
-  searchProjectMetasByText(
-    searchFilter: string
-  ): {
-    cellIdString: string
-    projectMeta: WireRecord<ProjectMeta>
-  }[] {
-    const matchingProjectMetas: {
-      cellIdString: string
-      projectMeta: WireRecord<ProjectMeta>
-    }[] = []
-    for (const [cellIdString, projectMeta] of this.projectMetas) {
-      if (
-        projectMeta.entry.name
-          .toLowerCase()
-          .includes(searchFilter.toLowerCase())
-      ) {
-        matchingProjectMetas.push({ cellIdString, projectMeta })
-      }
-    }
-    return matchingProjectMetas
-  }
-  searchOutcomesByText(
-    searchFilter: string
-  ): {
-    cellIdString: string
-    outcome: WireRecord<Outcome>
-  }[] {
-    const matchingOutcomes: {
-      cellIdString: string
-      outcome: WireRecord<Outcome>
-    }[] = []
-    for (const [cellIdString, outcomes] of this.outcomes) {
-      for (const outcome of outcomes) {
-        if (
-          outcome.entry.content
-            .toLowerCase()
-            .includes(searchFilter.toLowerCase())
-        ) {
-          matchingOutcomes.push({ cellIdString, outcome })
-        }
-      }
-    }
-    return matchingOutcomes
-  }
 }
