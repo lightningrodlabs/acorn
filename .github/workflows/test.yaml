@@ -1,0 +1,44 @@
+name: "test"
+on:
+  push:
+    branches: [ main, develop, main-0.6, main-0.7 ]
+  pull_request:
+    branches: [ main, develop, main-0.6, main-0.7 ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install nix
+        uses: cachix/install-nix-action@v27
+        with:
+          extra_nix_config: |
+            experimental-features = flakes nix-command
+
+      - uses: cachix/cachix-action@v15
+        with:
+          name: holochain-ci
+
+      # The tests run on the frozen canonical happ, as the release does.
+      - name: Download frozen canonical happ (never rebuilt)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          HAPP_TAG=$(tr -d '[:space:]' < .happ-version)
+          gh release download "$HAPP_TAG" -p acorn.happ -D happs/happ/workdir
+          echo "$(tr -d '[:space:]' < .happ-sha256)  happs/happ/workdir/acorn.happ" | sha256sum -c -
+
+      # The tryorama tests, with the Moss search test.
+      - name: Install and test
+        run: |
+          nix develop --no-update-lock-file --accept-flake-config --command bash -c "\
+            yarn install --frozen-lockfile && \
+            yarn workspace acorn-tests test"
+
+      - name: UI unit tests and build
+        run: |
+          nix develop --no-update-lock-file --accept-flake-config --command bash -c "\
+            yarn test:ui && \
+            yarn workspace acorn-ui build"
